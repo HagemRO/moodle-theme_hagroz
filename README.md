@@ -95,6 +95,8 @@ The MB2 theme (`theme_mb2nl`) and its plugins (`local_mb2builder`, `local_mb2*`,
 3. Upgrade, set the theme to Hagroz, enable **MB2 compatibility** and uninstall the MB2 components one by one with `admin/cli/uninstall_plugins.php --plugins=...`. Never use `--purge-missing` before checking the list.
 
 **Gotchas we hit in a real 4.5 → 5.3 upgrade**
+- A `git clone` of Moodle 5.1+ has no `vendor/`. Run `composer install --no-dev --classmap-authoritative` in the code root, or the environment check fails ("Composer dependencies not found").
+- Once Apache routes `/r.php` (test with `curl -sI https://site/course/<id>/manage` → `303`), add `$CFG->routerconfigured = true;` to `config.php` to clear "Router not configured".
 - `mod_chat` and `mod_survey` left core in 5.0. Clone `moodlehq/moodle-mod_chat` and `moodlehq/moodle-mod_survey` **before** upgrading, or their tables are dropped.
 - After uninstalling a plugin, also delete its folder. Otherwise Moodle keeps reporting a pending upgrade.
 - `mod_hvp` → `mod_h5pactivity` (with `tool_migratehvp2h5p`) migrates content but **not grades**. Export the gradebook first.

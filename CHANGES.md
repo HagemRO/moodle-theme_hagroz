@@ -1,5 +1,9 @@
 # Changes – theme_hagroz
 
+## 0.2.1 (2026-11-28)
+- Navbar: the language selector, the guest notice and dropdown items were dark text on the dark header. They now use white, and dropdown items keep the body colour.
+- Phones: the guest notice no longer wraps over three lines in the header; only the "Log in" link is shown.
+
 ## 0.2.0 (2026-11-28) – beta, first public release
 - Renamed to **Hagroz** (`theme_hagroz`) by Boson Tech S.A. All client-specific branding was removed.
 - Neutral default palette; every colour is configurable.

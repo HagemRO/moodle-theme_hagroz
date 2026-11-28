@@ -17,8 +17,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_hagroz';
-$plugin->version   = 2026112801;
-$plugin->release   = '0.2.0';
+$plugin->version   = 2026112802;
+$plugin->release   = '0.2.1';
 $plugin->maturity  = MATURITY_BETA;
 $plugin->requires  = 2025100600; // Moodle 5.1+ (/public layout). Target: 5.3 LTS.
 $plugin->supported = [501, 503];

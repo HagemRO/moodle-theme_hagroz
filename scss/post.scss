@@ -41,6 +41,10 @@
     .nav-link,
     .primary-navigation .nav-link,
     .usermenu .login a,
+    .usermenu .login,
+    .langmenu .dropdown-toggle,
+    .langmenu .btn,
+    .navbar-text,
     .btn-open,
     .icon,
     .popover-region-toggle,
@@ -54,6 +58,21 @@
     .usermenu .userinitials {
         background-color: #fff;
         color: $hagroz-blue;
+    }
+    .divider {
+        border-left-color: rgba(255, 255, 255, .25) !important;
+    }
+    .langmenu .dropdown-menu .dropdown-item,
+    .usermenu .dropdown-menu .dropdown-item {
+        color: $body-color !important;
+    }
+    // Guest notice wraps into 3 lines on phones: keep only the login link.
+    @include media-breakpoint-down(md) {
+        .usermenu span.login {
+            font-size: 0;
+            a { font-size: $font-size-base; }
+            .divider { display: none; }
+        }
     }
     .btn.btn-icon:hover,
     .btn.btn-icon:focus {

@@ -41,7 +41,7 @@ It also ships optional tools and a compatibility layer for sites **migrating awa
 
 ```bash
 cd /path/to/moodle/public/theme
-git clone https://github.com/<owner>/moodle-theme_hagroz.git hagroz
+git clone https://github.com/HagemRO/moodle-theme_hagroz.git hagroz
 sudo chown -R www-data:www-data hagroz
 cd /path/to/moodle
 sudo -u www-data php admin/cli/upgrade.php --non-interactive

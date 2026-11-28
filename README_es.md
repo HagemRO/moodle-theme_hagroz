@@ -32,7 +32,7 @@ Incluye además herramientas y una capa de compatibilidad opcional para sitios q
 ## Instalación
 ```bash
 cd /ruta/moodle/public/theme
-git clone https://github.com/<owner>/moodle-theme_hagroz.git hagroz
+git clone https://github.com/HagemRO/moodle-theme_hagroz.git hagroz
 sudo chown -R www-data:www-data hagroz
 cd /ruta/moodle
 sudo -u www-data php admin/cli/upgrade.php --non-interactive

@@ -1,0 +1,29 @@
+{{!
+    @template theme_hagroz/banner
+
+    Top banner image with social icons.
+
+    Example context (json):
+    {
+        "desktop": "https://example.com/banner.jpg",
+        "mobile": null,
+        "link": "https://example.com/",
+        "sitename": "Hagroz",
+        "social": [{"url": "https://facebook.com", "label": "Facebook", "icon": "fa-brands fa-facebook-f", "key": "facebook"}]
+    }
+}}
+<div class="hagroz-banner">
+    {{#social.0}}
+    <ul class="hagroz-social hagroz-social-top list-unstyled">
+        {{#social}}
+        <li><a href="{{url}}" class="hagroz-social-{{key}}" target="_blank" rel="noopener" title="{{label}}"><i class="{{icon}}" aria-hidden="true"></i><span class="visually-hidden">{{label}}</span></a></li>
+        {{/social}}
+    </ul>
+    {{/social.0}}
+    <a href="{{link}}">
+        <picture>
+            {{#mobile}}<source media="(max-width: 767.98px)" srcset="{{mobile}}">{{/mobile}}
+            <img src="{{desktop}}" alt="{{sitename}}">
+        </picture>
+    </a>
+</div>

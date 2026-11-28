@@ -1,0 +1,134 @@
+// Hagroz - optional compatibility layer for content created with the MB2 "New Learning" page builder
+// (.mb2-pb-* classes) and for pages converted with tools/migrate_mb2pages.php (.hagroz-mb2page).
+// Enabled with the "MB2 compatibility" setting.
+
+.mb2-pb-fprow,
+.mb2-pb-row,
+[class*="mb2-pb-row"] {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -.75rem;
+    margin-right: -.75rem;
+}
+
+.mb2-pb-fpcol,
+[class*="mb2-pb-col"] {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: .75rem;
+    padding-right: .75rem;
+    box-sizing: border-box;
+}
+
+// MB2 stored widths as col-N / mb2-pb-col-N classes.
+@for $i from 1 through 12 {
+    .mb2-pb-fpcol.col-#{$i},
+    .mb2-pb-col-#{$i} {
+        flex: 0 0 percentage(divide($i, 12));
+        max-width: percentage(divide($i, 12));
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .mb2-pb-fpcol,
+    [class*="mb2-pb-col"] {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+.mb2-pb-content-img {
+    max-width: 55%;
+    height: auto;
+    margin: auto;
+}
+
+// Builder sections/containers.
+.mb2-pb-section,
+.mb2-pb-fpsection {
+    padding: 1rem 0;
+}
+.mb2-pb-container,
+.mb2-pb-fpsection-inner {
+    max-width: $course-content-maxwidth;
+    margin: 0 auto;
+}
+
+// Responsive video wrapper used in descriptive pages.
+.video-responsive {
+    position: relative;
+    height: 0;
+    overflow: hidden;
+    padding-bottom: 56.25%;
+
+    iframe, object, embed {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+
+// MB2 tabs shortcode output, until rebuilt manually.
+.theme-tabs .nav-tabs .nav-link.active {
+    background-color: $hagroz-blue;
+    border-color: $hagroz-blue;
+    color: #fff;
+}
+
+// ---------- Pages converted from the MB2 builder (tools/migrate_mb2pages.php) ----------
+.hagroz-mb2page {
+    .hagroz-mb2-row { margin-bottom: 0; }
+    .hagroz-mb2-title {
+        color: $hagroz-heading;
+        position: relative;
+        &::after {
+            content: "";
+            display: block;
+            width: 60px;
+            margin-top: .5rem;
+            border-bottom: 3px solid $hagroz-cyan;
+        }
+        &[style*="text-align:center"]::after { margin-left: auto; margin-right: auto; }
+    }
+    .hagroz-mb2-texttitle {
+        color: $hagroz-heading;
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-bottom: .6rem;
+    }
+    .hagroz-mb2-text p { margin-bottom: .6rem; }
+    .hagroz-mb2-image img { border-radius: .5rem; }
+}
+.hagroz-iconlist,
+.hagroz-list {
+    list-style: none;
+    padding-left: 0;
+    li {
+        display: flex;
+        gap: .6rem;
+        margin-bottom: .6rem;
+        line-height: 1.45;
+    }
+    i { color: $hagroz-cyan; margin-top: .2rem; }
+}
+.hagroz-list li::before {
+    content: "\2022";
+    color: $hagroz-cyan;
+    font-weight: 700;
+}
+.hagroz-login-split {
+    margin: 2rem auto 3rem;
+    max-width: 1100px;
+}
+.hagroz-login-panel {
+    height: 100%;
+    background: #fff;
+    border-radius: 1rem;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+    text-align: center;
+    h2 { color: $hagroz-blue; font-size: 1.5rem; margin-bottom: 1rem; }
+    p { color: #555; margin-bottom: 1.75rem; }
+}

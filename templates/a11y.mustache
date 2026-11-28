@@ -1,0 +1,27 @@
+{{!
+    @template theme_hagroz/a11y
+
+    Floating accessibility widget (replaces MB2 "acsb" options).
+
+    Example context (json):
+    {}
+}}
+<div class="hagroz-a11y" data-region="hagroz-a11y">
+    <button type="button" class="hagroz-a11y-toggle" aria-expanded="false" aria-controls="hagroz-a11y-panel"
+            title="{{#str}}a11ytitle, theme_hagroz{{/str}}">
+        <i class="fa-solid fa-universal-access" aria-hidden="true"></i>
+        <span class="visually-hidden">{{#str}}a11ytitle, theme_hagroz{{/str}}</span>
+    </button>
+    <div class="hagroz-a11y-panel" id="hagroz-a11y-panel" hidden role="dialog" aria-label="{{#str}}a11ytitle, theme_hagroz{{/str}}">
+        <div class="hagroz-a11y-head">{{#str}}a11ytitle, theme_hagroz{{/str}}</div>
+        <div class="hagroz-a11y-grid">
+            <button type="button" data-a11y="fontup"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> {{#str}}a11yfontup, theme_hagroz{{/str}}</button>
+            <button type="button" data-a11y="fontdown"><i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i> {{#str}}a11yfontdown, theme_hagroz{{/str}}</button>
+            <button type="button" data-a11y="contrast" aria-pressed="false"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> {{#str}}a11ycontrast, theme_hagroz{{/str}}</button>
+            <button type="button" data-a11y="dyslexia" aria-pressed="false"><i class="fa-solid fa-font" aria-hidden="true"></i> {{#str}}a11ydyslexia, theme_hagroz{{/str}}</button>
+            <button type="button" data-a11y="links" aria-pressed="false"><i class="fa-solid fa-link" aria-hidden="true"></i> {{#str}}a11ylinks, theme_hagroz{{/str}}</button>
+            <button type="button" data-a11y="grayscale" aria-pressed="false"><i class="fa-solid fa-droplet-slash" aria-hidden="true"></i> {{#str}}a11ygrayscale, theme_hagroz{{/str}}</button>
+        </div>
+        <button type="button" class="hagroz-a11y-reset" data-a11y="reset">{{#str}}a11yreset, theme_hagroz{{/str}}</button>
+    </div>
+</div>

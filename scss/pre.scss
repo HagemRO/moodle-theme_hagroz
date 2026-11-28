@@ -1,0 +1,32 @@
+// Hagroz - variables (loaded before Boost / Bootstrap 5).
+// Neutral defaults; every colour can be changed in the theme settings.
+
+$hagroz-cyan: #1E88E5 !default;     // brand: links, accents
+$hagroz-blue: #0D3B66 !default;     // dark brand: header gradient, active tabs
+$hagroz-heading: #0D3B66 !default;
+$hagroz-green: #1E88E5 !default;    // primary buttons
+$hagroz-orange: #F28C28 !default;   // accent
+$hagroz-footer: #1F2933 !default;   // dark footer
+$hagroz-navy: #081F3A !default;     // gradient end
+$hagroz-text: #4C4C4C !default;
+
+// Bootstrap 5 / Boost.
+$primary: $hagroz-cyan;
+$secondary: #435764;
+$success: #55A630;
+$info: #1C77C3;
+$warning: #FB8B24;
+$danger: #D9534F;
+
+$body-color: $hagroz-text;
+$headings-color: $hagroz-heading;
+$headings-font-weight: 500;
+$link-color: $hagroz-cyan;
+
+$font-family-sans-serif: "Mulish", "Muli", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$font-size-base: 0.9375rem;        // 15px (fsbase)
+$font-weight-normal: 400;
+$font-weight-light: 300;
+
+$border-radius: .375rem;
+$course-content-maxwidth: 1240px;  // pagewidth

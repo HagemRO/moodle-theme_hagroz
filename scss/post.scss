@@ -1,0 +1,395 @@
+// Hagroz - styles (loaded after Boost).
+
+// ---------- Fonts (Mulish, OFL; formerly "Muli") ----------
+@font-face {
+    font-family: "Mulish";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 1000;
+    src: url("[[font:theme|mulish-latin-ext-wght-normal.woff2]]") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Mulish";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 1000;
+    src: url("[[font:theme|mulish-latin-wght-normal.woff2]]") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+        U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+// Moodle design-system components read this variable.
+:root {
+    --mds-font-family-base: #{inspect($font-family-sans-serif)};
+}
+
+// Content that forces "Muli" inline (common after MB2 migrations): map it to Mulish.
+[style*="Muli"] {
+    font-family: $font-family-sans-serif !important;
+}
+
+// ---------- Navbar ----------
+.navbar.fixed-top {
+    background: $hagroz-navy;
+    background-image: linear-gradient(90deg, $hagroz-blue 0%, $hagroz-navy 100%);
+    border-bottom: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+
+    .navbar-brand,
+    .nav-link,
+    .primary-navigation .nav-link,
+    .usermenu .login a,
+    .btn-open,
+    .icon,
+    .popover-region-toggle,
+    .editmode-switch-form label {
+        color: #fff !important;
+    }
+    .primary-navigation .nav-link.active,
+    .primary-navigation .nav-link:hover {
+        border-bottom-color: $hagroz-cyan;
+    }
+    .usermenu .userinitials {
+        background-color: #fff;
+        color: $hagroz-blue;
+    }
+    .btn.btn-icon:hover,
+    .btn.btn-icon:focus {
+        background-color: rgba(255, 255, 255, .12);
+    }
+}
+
+// ---------- Banner ----------
+.hagroz-banner {
+    position: relative;
+    background: $hagroz-cyan;
+    line-height: 0;
+    border-radius: .5rem .5rem 0 0;
+    overflow: hidden;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        object-position: center;
+    }
+    .hagroz-social-top {
+        position: absolute;
+        top: .5rem;
+        left: .75rem;
+        z-index: 2;
+        line-height: 1;
+    }
+}
+
+
+.hagroz-banner + .hagroz-pageheader {
+    border-radius: 0 0 .5rem .5rem;
+}
+
+// ---------- Social icons ----------
+.hagroz-social {
+    display: flex;
+    gap: .35rem;
+    margin: 0;
+    padding: 0;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.6rem;
+        height: 1.6rem;
+        border-radius: .2rem;
+        color: #fff;
+        font-size: .85rem;
+        text-decoration: none;
+    }
+    .hagroz-social-facebook { background: #1877F2; }
+    .hagroz-social-instagram { background: #C13584; }
+    .hagroz-social-youtube { background: #E62117; }
+    .hagroz-social-linkedin { background: #0A66C2; }
+    .hagroz-social-x { background: #000; }
+    .hagroz-social-tiktok { background: #010101; }
+    .hagroz-social-whatsapp { background: #25D366; }
+    .hagroz-social-website { background: $hagroz-cyan; }
+}
+
+// ---------- Page header (gradient + course image) ----------
+.hagroz-pageheader {
+    position: relative;
+    color: #fff;
+    background-image: linear-gradient(155deg, $hagroz-cyan 3.6%, $hagroz-blue 55%, $hagroz-navy 100%);
+    margin: 0 0 1.5rem;
+    padding: 2.25rem 1.5rem 1rem;
+    border-radius: .5rem;
+    overflow: hidden;
+
+    &.has-image::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: var(--hagroz-header-img);
+        background-size: cover;
+        background-position: center;
+        opacity: .18;
+        mix-blend-mode: luminosity;
+    }
+    > * {
+        position: relative;
+    }
+    #page-header {
+        max-width: $course-content-maxwidth;
+        margin: 0 auto;
+    }
+    h1, h2, .h1, .h2,
+    .page-header-headings h1,
+    .breadcrumb-item,
+    .breadcrumb-item a,
+    .breadcrumb-item + .breadcrumb-item::before,
+    .page-context-header,
+    .page-header-headings .h2 {
+        color: #fff !important;
+    }
+    h1, .h2 {
+        font-weight: 400;
+    }
+    .breadcrumb {
+        background: transparent;
+        font-size: .875rem;
+    }
+    .btn-icon .icon,
+    .header-actions-container .icon {
+        color: #fff;
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .hagroz-pageheader {
+        margin: 0 0 1rem;
+        padding: 1.5rem .75rem .75rem;
+    }
+}
+
+// ---------- Headings ----------
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: $hagroz-heading;
+    font-weight: 500;
+}
+// Labels written with black text in MB2 era.
+.activity-item .activity-altcontent p,
+li.activity.label p {
+    color: #000;
+}
+.section_availability {
+    color: #1B5A9D;
+    font-size: 1.2rem;
+}
+
+// ---------- Buttons ----------
+.btn-primary,
+input[type="submit"].btn-primary,
+button[type="submit"].btn-primary {
+    --bs-btn-bg: #{$hagroz-green};
+    --bs-btn-border-color: #{$hagroz-green};
+    --bs-btn-hover-bg: #{darken($hagroz-green, 7%)};
+    --bs-btn-hover-border-color: #{darken($hagroz-green, 7%)};
+    --bs-btn-active-bg: #{darken($hagroz-green, 10%)};
+    --bs-btn-active-border-color: #{darken($hagroz-green, 10%)};
+    --bs-btn-disabled-bg: #{$hagroz-green};
+    --bs-btn-disabled-border-color: #{$hagroz-green};
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
+}
+.btn-hagroz-dark {
+    @include button-variant(#435764, #435764);
+}
+.btn-hagroz-orange {
+    @include button-variant($hagroz-orange, $hagroz-orange);
+}
+
+// Tabs (MB2 look: blue active pill, orange underline).
+.nav-tabs {
+    border-bottom: 2px solid $hagroz-orange;
+
+    .nav-link.active {
+        background-color: $hagroz-blue;
+        border-color: $hagroz-blue;
+        color: #fff;
+    }
+}
+
+// ---------- Drawers ----------
+.drawer {
+    .drawerheader {
+        background: #f4f4f4;
+    }
+}
+.courseindex .courseindex-item.pageitem {
+    background-color: $hagroz-cyan;
+}
+
+// ---------- Footer ----------
+.hagroz-footer {
+    margin-top: 3rem;
+    background: $hagroz-footer;
+    color: #fff;
+    font-size: .875rem;
+
+    a {
+        color: #fff;
+        &:hover { color: $hagroz-cyan; }
+    }
+    .hagroz-container {
+        max-width: $course-content-maxwidth;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+    .hagroz-footer-top {
+        padding: 2.5rem 0 1.5rem;
+    }
+    .hagroz-footer-title {
+        font-size: 1.05rem;
+        color: #fff;
+        margin-bottom: 1.25rem;
+    }
+    .hagroz-footer-content {
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: .6rem; }
+        p { margin-bottom: .6rem; color: #fff; }
+    }
+    .hagroz-footer-bottom {
+        background: darken($hagroz-footer, 4%);
+        padding: 1.25rem 0;
+    }
+    .hagroz-lang {
+        margin-top: .35rem;
+        .dropdown-toggle, a { color: #fff; }
+    }
+}
+// Boost's own footer popover button sits where our widgets are; move it up.
+#page-footer .btn-footer-popover,
+.btn-footer-popover {
+    bottom: 5.5rem !important;
+}
+
+// ---------- Help button ----------
+.hagroz-helpbtn {
+    position: fixed;
+    right: 0;
+    top: 45%;
+    z-index: 1020;
+    width: 2.6rem;
+    height: 2.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $hagroz-cyan;
+    color: #fff;
+    font-size: 1.75rem;
+    border-radius: .3rem 0 0 .3rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+    text-decoration: none;
+
+    &:hover, &:focus {
+        color: #fff;
+        background: $hagroz-blue;
+    }
+}
+
+// ---------- Accessibility widget ----------
+.hagroz-a11y {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 1030;
+}
+.hagroz-a11y-toggle {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    background: #033860;
+    color: #fff;
+    font-size: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+
+    &:hover, &:focus-visible {
+        background: #004BA8;
+    }
+}
+.hagroz-a11y-panel {
+    position: absolute;
+    right: 0;
+    bottom: 4rem;
+    width: 18rem;
+    background: #fff;
+    border-radius: .5rem;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+    padding: 1rem;
+    color: #033860;
+
+    &[hidden] { display: none; }
+}
+.hagroz-a11y-head {
+    font-weight: 700;
+    margin-bottom: .75rem;
+}
+.hagroz-a11y-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+
+    button {
+        border: 1px solid #D9ECF2;
+        background: #D9ECF2;
+        color: #033860;
+        border-radius: .375rem;
+        padding: .6rem .4rem;
+        font-size: .8rem;
+        text-align: center;
+
+        i { display: block; font-size: 1.1rem; margin-bottom: .25rem; }
+
+        &[aria-pressed="true"] {
+            background: #004BA8;
+            border-color: #004BA8;
+            color: #fff;
+        }
+    }
+}
+.hagroz-a11y-reset {
+    margin-top: .75rem;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #004BA8;
+    text-decoration: underline;
+}
+
+html.hagroz-a11y-contrast {
+    body, #page, .card, .drawer, .hagroz-pageheader, .navbar.fixed-top {
+        background: #000 !important;
+        background-image: none !important;
+        color: #fff !important;
+    }
+    a, .btn-link { color: #FFEB3B !important; }
+    h1, h2, h3, h4, h5, h6 { color: #fff !important; }
+}
+html.hagroz-a11y-dyslexia body {
+    letter-spacing: .06em;
+    word-spacing: .16em;
+    line-height: 1.8;
+}
+html.hagroz-a11y-links a {
+    text-decoration: underline !important;
+    text-underline-offset: .15em;
+}
+html.hagroz-a11y-grayscale body {
+    filter: grayscale(1);
+}

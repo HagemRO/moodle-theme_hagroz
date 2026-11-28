@@ -1,0 +1,15 @@
+# Changes – theme_hagroz
+
+## 0.2.0 (2026-11-28) – beta, first public release
+- Renamed to **Hagroz** (`theme_hagroz`) by Boson Tech S.A. All client-specific branding was removed.
+- Neutral default palette; every colour is configurable.
+- Social networks: Facebook, Instagram, YouTube, LinkedIn, X, TikTok, WhatsApp and website, all empty by default.
+- Footer columns are empty by default. Copyright supports `{year}` and `{sitename}`.
+- "MB2 compatibility" is **off** by default.
+- `tools/migrate_mb2pages.php`: generic, with `--overrides` for site-specific HTML and `--imgbase` for previews. English output.
+- `tools/fetch_plugins.php`: generic, with `--list`, `--only`, `--branches` and `--check`. Fixes zip root folders.
+- Added `pix/screenshot.jpg`, `thirdpartylibs.xml` (Mulish font), `COPYING.txt`, and READMEs in English and Spanish.
+
+## 0.1.x (2026-11-27/28) – internal
+- First version, built to replace MB2 "New Learning" on a production Moodle 4.5 → 5.3 upgrade.
+- Tested on Moodle 5.3.1+ (Build 20261124) with PHP 8.3.

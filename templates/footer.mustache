@@ -1,0 +1,49 @@
+{{!
+    @template theme_hagroz/footer
+
+    Dark 3-column footer + floating help button.
+
+    Example context (json):
+    {
+        "hascolumns": true,
+        "columns": [{"title": "Contact", "content": "<p>info@example.com</p>"}],
+        "copyright": "Copyright © Example 2026.",
+        "social": [],
+        "langmenu": "",
+        "helpurl": "https://example.com/help"
+    }
+}}
+<footer class="hagroz-footer" role="contentinfo">
+    {{#hascolumns}}
+    <div class="hagroz-footer-top">
+        <div class="hagroz-container row">
+            {{#columns}}
+            <div class="col-md-4 hagroz-footer-col">
+                <h3 class="hagroz-footer-title">{{title}}</h3>
+                <div class="hagroz-footer-content">{{{content}}}</div>
+            </div>
+            {{/columns}}
+        </div>
+    </div>
+    {{/hascolumns}}
+    <div class="hagroz-footer-bottom">
+        <div class="hagroz-container d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+                <div class="hagroz-copyright">{{copyright}}</div>
+                {{#langmenu}}<div class="hagroz-lang">{{{langmenu}}}</div>{{/langmenu}}
+            </div>
+            {{#social.0}}
+            <ul class="hagroz-social list-unstyled mb-0">
+                {{#social}}
+                <li><a href="{{url}}" class="hagroz-social-{{key}}" target="_blank" rel="noopener" title="{{label}}"><i class="{{icon}}" aria-hidden="true"></i><span class="visually-hidden">{{label}}</span></a></li>
+                {{/social}}
+            </ul>
+            {{/social.0}}
+        </div>
+    </div>
+</footer>
+{{#helpurl}}
+<a class="hagroz-helpbtn" href="{{helpurl}}" title="{{#str}}help{{/str}}">
+    <i class="fa-solid fa-question" aria-hidden="true"></i><span class="visually-hidden">{{#str}}help{{/str}}</span>
+</a>
+{{/helpurl}}

@@ -70,11 +70,13 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $this->hagroz_bannerdone = true;
 
         $theme = $this->page->theme;
-        $desktop = $theme->setting_file_url('bannerimage', 'bannerimage');
+        // An uploaded image wins; otherwise a client layer may ship client/banner.jpg (and banner-mobile.jpg).
+        $desktop = $theme->setting_file_url('bannerimage', 'bannerimage') ?: $this->hagroz_client_image('banner');
         if (empty($desktop)) {
             return '';
         }
-        $mobile = $theme->setting_file_url('bannerimagemobile', 'bannerimagemobile');
+        $mobile = $theme->setting_file_url('bannerimagemobile', 'bannerimagemobile')
+            ?: $this->hagroz_client_image('banner-mobile');
 
         $context = [
             'desktop' => $desktop,
@@ -84,6 +86,22 @@ class core_renderer extends \theme_boost\output\core_renderer {
             'social' => $this->hagroz_social(),
         ];
         return $this->render_from_template('theme_hagroz/banner', $context);
+    }
+
+    /**
+     * URL of an image shipped by the client layer (theme/hagroz/client/<name>.jpg|png|webp), if any.
+     *
+     * @param string $name file name without extension
+     * @return string|null
+     */
+    protected function hagroz_client_image(string $name): ?string {
+        foreach (['jpg', 'png', 'webp'] as $ext) {
+            $file = dirname(__DIR__, 2) . "/client/{$name}.{$ext}";
+            if (is_readable($file)) {
+                return (new moodle_url("/theme/hagroz/client/{$name}.{$ext}", ['v' => filemtime($file)]))->out(false);
+            }
+        }
+        return null;
     }
 
     /**

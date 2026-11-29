@@ -73,6 +73,7 @@ To maintain a customised version for a specific organisation **without diverging
 ```
 client/defaults.php   <?php return ['brandcolor' => '#00A8E1', 'helpurl' => '/mod/wiki/view.php?id=1', 'footertitle1' => 'Links', ...];
 client/client.scss    extra SCSS appended after the theme styles
+client/banner.jpg     default banner (also .png/.webp; optional banner-mobile.*), used when none is uploaded
 ```
 `defaults.php` changes the **default values** of the settings: any setting name from `settings.php`, such as colours, `mb2compat`, `helpurl`, social keys, `footertitleN`, `footercontentN` and `copyright`. `client.scss` adds styles. Because no common file is touched, you can keep merging upstream releases (`git merge upstream/main`) without conflicts.
 

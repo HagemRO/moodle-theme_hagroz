@@ -99,7 +99,7 @@
     .hagroz-social-top {
         position: absolute;
         top: .5rem;
-        left: .75rem;
+        right: .75rem; // logos usually sit on the left of a banner
         z-index: 2;
         line-height: 1;
     }

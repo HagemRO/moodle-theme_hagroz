@@ -1,6 +1,7 @@
 # Changes – theme_hagroz
 
 ## 0.2.1 (2026-11-28)
+- Banner: social icons moved to the top-right corner so they don't cover a logo on the left.
 - Client layer: `client/banner.jpg` (and `banner-mobile.jpg`) is used as the banner when none is uploaded.
 - Navbar: the language selector, the guest notice and dropdown items were dark text on the dark header. They now use white, and dropdown items keep the body colour.
 - The "Edit mode" label in the header is white too.

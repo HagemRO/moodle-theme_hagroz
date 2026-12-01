@@ -25,6 +25,44 @@
     --mds-font-family-base: #{inspect($font-family-sans-serif)};
 }
 
+// ---------- Accessible variants of the brand colours (WCAG AA) ----------
+// Brand colours stay as configured; where they carry text we use the nearest shade that reaches 4.5:1.
+@function hagroz-readable($color, $bg: #fff, $ratio: 4.5) {
+    $c: $color;
+    $i: 0;
+    @while contrast-ratio($bg, $c) < $ratio and $i < 20 {
+        $c: shade-color($c, 6%);
+        $i: $i + 1;
+    }
+    @return $c;
+}
+// Text colour for a filled button: white if it reads, otherwise the dark brand navy.
+@function hagroz-on($bg) {
+    @if contrast-ratio($bg, #fff) >= 4.5 {
+        @return #fff;
+    }
+    @return $hagroz-navy;
+}
+$hagroz-link: hagroz-readable($hagroz-cyan);           // links on white
+$hagroz-cyan-strong: hagroz-readable($hagroz-cyan);    // cyan surfaces that carry white text
+$hagroz-on-button: hagroz-on($hagroz-green);
+
+:root {
+    --bs-link-color: #{$hagroz-link};
+    --bs-link-color-rgb: #{to-rgb($hagroz-link)};
+    --bs-link-hover-color: #{shade-color($hagroz-link, 20%)};
+    --bs-link-hover-color-rgb: #{to-rgb(shade-color($hagroz-link, 20%))};
+    --bs-nav-link-color: #{$hagroz-link};
+}
+.nav-tabs .nav-link,
+.secondary-navigation .nav-link,
+.moremenu .nav-link,
+.collapseall,
+.expandall,
+.btn-link {
+    color: $hagroz-link;
+}
+
 // Content that forces "Muli" inline (common after MB2 migrations): map it to Mulish.
 [style*="Muli"] {
     font-family: $font-family-sans-serif !important;
@@ -155,7 +193,7 @@
 .hagroz-pageheader {
     position: relative;
     color: #fff;
-    background-image: linear-gradient(155deg, $hagroz-cyan 3.6%, $hagroz-blue 55%, $hagroz-navy 100%);
+    background-image: linear-gradient(155deg, $hagroz-cyan-strong 3.6%, $hagroz-blue 55%, $hagroz-navy 100%);
     margin: 0 0 1.5rem;
     padding: 2.25rem 1.5rem 1rem;
     border-radius: .5rem;
@@ -235,9 +273,10 @@ button[type="submit"].btn-primary {
     --bs-btn-active-border-color: #{darken($hagroz-green, 10%)};
     --bs-btn-disabled-bg: #{$hagroz-green};
     --bs-btn-disabled-border-color: #{$hagroz-green};
-    --bs-btn-color: #fff;
-    --bs-btn-hover-color: #fff;
-    --bs-btn-active-color: #fff;
+    --bs-btn-color: #{$hagroz-on-button};
+    --bs-btn-hover-color: #{hagroz-on(darken($hagroz-green, 7%))};
+    --bs-btn-active-color: #{hagroz-on(darken($hagroz-green, 10%))};
+    --bs-btn-disabled-color: #{$hagroz-on-button};
 }
 .btn-hagroz-dark {
     @include button-variant(#435764, #435764);
@@ -264,7 +303,7 @@ button[type="submit"].btn-primary {
     }
 }
 .courseindex .courseindex-item.pageitem {
-    background-color: $hagroz-cyan;
+    background-color: $hagroz-cyan-strong;
 }
 
 // ---------- Footer ----------
@@ -322,7 +361,7 @@ button[type="submit"].btn-primary {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: $hagroz-cyan;
+    background: $hagroz-cyan-strong;
     color: #fff;
     font-size: 1.75rem;
     border-radius: .3rem 0 0 .3rem;

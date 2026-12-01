@@ -1,6 +1,7 @@
 # Changes – theme_hagroz
 
 ## 0.2.1 (2026-11-28)
+- Accessibility (WCAG AA): links, secondary tabs and "Collapse all" use a shade of the brand colour that reaches 4.5:1; the page header gradient, help button and current course-index item start from that shade; primary buttons switch to navy text when white text would not read (e.g. light green brands).
 - Banner: social icons moved to the top-right corner so they don't cover a logo on the left.
 - Client layer: `client/banner.jpg` (and `banner-mobile.jpg`) is used as the banner when none is uploaded.
 - Navbar: the user's first name next to the avatar is white.

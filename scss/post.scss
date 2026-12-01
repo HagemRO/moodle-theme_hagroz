@@ -63,6 +63,17 @@
     .divider {
         border-left-color: rgba(255, 255, 255, .25) !important;
     }
+    // Moodle 5.3 primary navigation = design-system nav pills, styled for a light header.
+    .mds-nav-pill:not(.mds-nav-pill--selected),
+    .mds-nav-pill:not(.mds-nav-pill--selected):visited {
+        color: rgba(255, 255, 255, .92) !important;
+        --mds-bg-nav-pill-hover: rgba(255, 255, 255, .14);
+        --mds-bg-nav-pill-pressed: rgba(255, 255, 255, .22);
+    }
+    .mds-nav-pill--selected,
+    .mds-nav-pill--selected:visited {
+        color: $hagroz-blue !important;
+    }
     .langmenu .dropdown-menu .dropdown-item,
     .usermenu .dropdown-menu .dropdown-item {
         color: $body-color !important;

@@ -43,7 +43,7 @@
     }
     @return $hagroz-navy;
 }
-$hagroz-link: hagroz-readable($hagroz-cyan);           // links on white
+$hagroz-link: hagroz-readable($hagroz-cyan, #f2f2f2);  // links on white and light-grey panels
 $hagroz-cyan-strong: hagroz-readable($hagroz-cyan);    // cyan surfaces that carry white text
 $hagroz-on-button: hagroz-on($hagroz-green);
 

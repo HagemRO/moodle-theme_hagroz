@@ -63,6 +63,23 @@ $hagroz-on-button: hagroz-on($hagroz-green);
     color: $hagroz-link;
 }
 
+// Outline buttons (e.g. "Log in" for non-members, "Manage courses") use the readable link shade.
+.btn-outline-primary {
+    --bs-btn-color: #{$hagroz-link};
+    --bs-btn-border-color: #{$hagroz-link};
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #{$hagroz-link};
+    --bs-btn-hover-border-color: #{$hagroz-link};
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #{shade-color($hagroz-link, 10%)};
+    --bs-btn-active-border-color: #{shade-color($hagroz-link, 10%)};
+}
+// Links inside the dark page header (e.g. the admin "maintenance mode" notice).
+#page-header .ms-auto > a:not(.btn) {
+    color: #fff;
+    text-decoration: underline;
+}
+
 // Content that forces "Muli" inline (common after MB2 migrations): map it to Mulish.
 [style*="Muli"] {
     font-family: $font-family-sans-serif !important;
